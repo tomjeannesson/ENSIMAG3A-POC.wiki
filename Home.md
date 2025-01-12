@@ -63,7 +63,7 @@ Concernant les gravures et les découpes du plateau d'échecs, nous avons utilis
 
 Nous avons utilisé comme composant du bois de 3mm d’épaisseur.  
 
-![boardirl](boardirl.svg)
+![boardirl](board)
 
 Nous avons prévu 2 trous sur chaque case afin d’y ajouter 2 bouts de scotch en cuivre, qui sont les deux bornes de l’interrupteur. Si un contact est créé entre ces deux bandes, alors le circuit est fermé, la pièce est présente sur la case.
 
