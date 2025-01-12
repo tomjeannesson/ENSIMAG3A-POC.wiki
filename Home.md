@@ -55,7 +55,6 @@ Pour réaliser ce plateau, nous avons eu besoin d’une graveuse laser et scotch
 
 ![pieceschema](pieceschema.svg)
 
-
 ### Création du plateau
 
 Comme dit précédemment, nous avons opté pour un plateau à 4 cases afin de faire une démonstration de ce que serait un plateau complet à 64 cases.
@@ -66,7 +65,6 @@ Nous avons utilisé comme composant du bois de 3mm d’épaisseur.
 
 ![boardirl](boardirl.svg)
 
-
 Nous avons prévu 2 trous sur chaque case afin d’y ajouter 2 bouts de scotch en cuivre, qui sont les deux bornes de l’interrupteur. Si un contact est créé entre ces deux bandes, alors le circuit est fermé, la pièce est présente sur la case.
 
 Afin que la dépose d’une pièce sur la case soit détectée (ferme le circuit), il faut que celle-ci ait un socle conducteur. Pour cela, nous avons utilisé le même scotch cuivré que pour les bandes de la case. En mettant une bande épaisse de scotch en dessous de la pièce, lorsque celle-ci est posée, le circuit est bien fermé.
@@ -75,15 +73,12 @@ Afin que la dépose d’une pièce sur la case soit détectée (ferme le circuit
 
 Désormais, il faut mettre en place la détection en temps réel de la présence ou non d’une pièce.
 
-
-
 ### Fonctionnement de la carte Arduino
 
 Afin de détecter la présence d’une pièce, nous avons utilisé une carte Arduino, qui permet de mesurer des signaux via ses entrées numériques.
 Comme vu, chaque case est équipée d’un interrupteur connecté entre l’entrée digitale de l’Arduino et la masse (GND). Nous avons activé la résistance pull-up interne des broches numériques pour garantir un état stable. Lorsque l’interrupteur est ouvert (aucune pièce posée), la broche est tirée vers 5V par la résistance pull-up, ce qui correspond à un état HIGH (1). Lorsque l’interrupteur est fermé (pièce posée), la broche est connectée à 0V (GND), correspondant à un état LOW (0).
 
 ![dessinarduino](dessinarduino.svg)
-
 
 Nous avons le breadboard qui permet de partager  la terre (GND) entre 4 câbles qui seront reliés à chaque case du plateau. Ensuite, comme montré sur le schéma, c’est la pièce qui sert d’interrupteur pour ouvrir ou fermer le circuit, ce qui fera changer l’état reçu sur la pin du digital input.
 
@@ -98,13 +93,11 @@ Désormais, il faut lire les données envoyées par l’Arduino sur la liaison s
 
 ![codesample](codesample.svg)
 
-
 ### Fonctionnement de la Raspberry Pi
 
 TODO
 
 ![arduinoandraspbi](arduinoandraspbi.svg)
-
 
 ### Backend
 
@@ -122,7 +115,6 @@ La connaissance du tour est aussi essentielle dans le calcul des coups possibles
 
 *Structure du Back End*  
 ![algoClass](algoClass.svg)
-
 
 Beaucoup de ses fonctionnalités ne sont pas disponibles dans le produit final, faute de temps pour les debugger. Surtout, n’ayant que des pions, beaucoup de calculs de légalité de coups sont inutiles en l’état.  
 
