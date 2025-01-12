@@ -84,7 +84,7 @@ Nous avons le breadboard qui permet de partager  la terre (GND) entre 4 câbles 
 
 Ensuite, on envoie une chaîne de 64 caractères (en pratique, seulement 4\) sur la liaison série, qui est un enchaînement de 0 ou de 1, pour l’état de chaque case du plateau. Cette chaîne est envoyée sur la liaison série 1 car on a connecté la carte Arduino à la carte Raspberry Pi via la connexion RX1/TX1.
 
-![arduinoirl](arduinoirl.svg)
+![arduinoirl](arduinoirl)
 
 Au niveau du code, voici comment est configuré la carte Arduino :
 
@@ -114,7 +114,7 @@ Il y a aussi un compteur permettant de savoir combien de coups ont été joués.
 La connaissance du tour est aussi essentielle dans le calcul des coups possibles. Un des difficultés à été de programmer le comportement de stop lors d’une rencontre d’une pièce. Pour ça il a fallu calculer quels étaient les pièces sur les chemins et en déduire la case maximale de déplacement. Si la première pièce rencontrée était de la même couleur que celle jouée, il faut reculer d’une case car on ne peut capturer ses propres pièces. Dans le cas contraire, on déclare la case comme maximale et on ne peut aller au delà.
 
 *Structure du Back End*  
-![algoClass](algoClass.svg)
+![algoClass](algoClass)
 
 Beaucoup de ses fonctionnalités ne sont pas disponibles dans le produit final, faute de temps pour les debugger. Surtout, n’ayant que des pions, beaucoup de calculs de légalité de coups sont inutiles en l’état.  
 
@@ -122,7 +122,7 @@ Beaucoup de ses fonctionnalités ne sont pas disponibles dans le produit final, 
 
 Pour la visualisation sur le web, nous avons choisi d’utiliser la technologie Nextjs, qui permet de facilement mettre en place un site web et d’y connecter un backend.  
 
-![chessboard](chessboard.svg)
+![chessboard](chessboard)
 
 Pour cela, un simple appel à l’API du backend permet de récupérer l’état actuel du plateau. Ensuite, on parcourt toutes les pièces et on ajoute la figure correspondante sur la case du frontend.  
 Pour connaître quelles pièces ont été changés pour chaque joueur, on compare simplement l’état du plateau avec un plateau complet. Les pièces qui ont été mangées sont celles qui ne sont pas présentes… Il suffit de les identifier et de les ajouter dans l’espace dédié.
