@@ -52,6 +52,8 @@ Finalement, nous avons opté pour une méthode simple: voir la pièce comme un i
 L’idée est simplement d’envoyer du courant dans un circuit électrique et de faire en sorte qu'une fois la pièce posée, alors le courant traverse l’ensemble du circuit. Si la pièce n’est pas présente, nous avons un circuit ouvert.
 
 Pour réaliser ce plateau, nous avons eu besoin d’une graveuse laser et scotch cuivre pour mettre en place le circuit électrique.
+![pieceschema](https://github.com/user-attachments/assets/85a59e40-1f5b-4f2e-9c99-b0d3e65e2eab)
+
 
 ### Création du plateau
 
@@ -60,31 +62,47 @@ Comme dit précédemment, nous avons opté pour un plateau à 4 cases afin de fa
 Concernant les gravures et les découpes du plateau d'échecs, nous avons utilisé le logiciel Inkscape pour dessiner le modèle qui sera envoyé à la graveuse laser. Afin de réaliser une boîte pour le plateau, nous avons utilisé le logiciel (jsp le nom) qui nous a généré le modèle pour une boîte aux dimensions demandées.
 
 Nous avons utilisé comme composant du bois de 3mm d’épaisseur.  
-Retrouver le modèle svg pour en mettre un screen
+
+![boardirl](https://github.com/user-attachments/assets/0174bfce-a9cb-4802-ac52-adb578ad9a4e)
 
 Nous avons prévu 2 trous sur chaque case afin d’y ajouter 2 bouts de scotch en cuivre, qui sont les deux bornes de l’interrupteur. Si un contact est créé entre ces deux bandes, alors le circuit est fermé, la pièce est présente sur la case.
 
 Afin que la dépose d’une pièce sur la case soit détectée (ferme le circuit), il faut que celle-ci ait un socle conducteur. Pour cela, nous avons utilisé le même scotch cuivré que pour les bandes de la case. En mettant une bande épaisse de scotch en dessous de la pièce, lorsque celle-ci est posée, le circuit est bien fermé.
 
+![piece](https://github.com/user-attachments/assets/917c045c-db9c-413b-92d5-8e6e0e5598a5)
+
 Désormais, il faut mettre en place la détection en temps réel de la présence ou non d’une pièce.
+
+
 
 ### Fonctionnement de la carte Arduino
 
 Afin de détecter la présence d’une pièce, nous avons utilisé une carte Arduino, qui permet de mesurer des signaux via ses entrées numériques.
 Comme vu, chaque case est équipée d’un interrupteur connecté entre l’entrée digitale de l’Arduino et la masse (GND). Nous avons activé la résistance pull-up interne des broches numériques pour garantir un état stable. Lorsque l’interrupteur est ouvert (aucune pièce posée), la broche est tirée vers 5V par la résistance pull-up, ce qui correspond à un état HIGH (1). Lorsque l’interrupteur est fermé (pièce posée), la broche est connectée à 0V (GND), correspondant à un état LOW (0).
 
+![dessinarduino](https://github.com/user-attachments/assets/a9df9fed-b894-42ba-874f-18d7902c55a6)
+
+
 Nous avons le breadboard qui permet de partager  la terre (GND) entre 4 câbles qui seront reliés à chaque case du plateau. Ensuite, comme montré sur le schéma, c’est la pièce qui sert d’interrupteur pour ouvrir ou fermer le circuit, ce qui fera changer l’état reçu sur la pin du digital input.
 
 Ensuite, on envoie une chaîne de 64 caractères (en pratique, seulement 4\) sur la liaison série, qui est un enchaînement de 0 ou de 1, pour l’état de chaque case du plateau. Cette chaîne est envoyée sur la liaison série 1 car on a connecté la carte Arduino à la carte Raspberry Pi via la connexion RX1/TX1.
+
+![arduinoirl](https://github.com/user-attachments/assets/f931d7bb-583a-4567-9bef-95352e17a837)
 
 Au niveau du code, voici comment est configuré la carte Arduino :
 
 Ainsi, la carte lis toutes les 10ms l’état global du plateau et l’envoie sur la liaison série.  
 Désormais, il faut lire les données envoyées par l’Arduino sur la liaison série 1 afin de les traiter et les afficher sur une page web.
 
+![codesample](https://github.com/user-attachments/assets/7ea0d007-273b-4aa7-9db5-056eee64cdbb)
+
+
 ### Fonctionnement de la Raspberry Pi
 
-TOM
+TODO
+
+![arduinoandraspbi](https://github.com/user-attachments/assets/9f299462-3cc5-428c-a32c-b02c968c68b5)
+
 
 ### Backend
 
@@ -101,29 +119,24 @@ Il y a aussi un compteur permettant de savoir combien de coups ont été joués.
 La connaissance du tour est aussi essentielle dans le calcul des coups possibles. Un des difficultés à été de programmer le comportement de stop lors d’une rencontre d’une pièce. Pour ça il a fallu calculer quels étaient les pièces sur les chemins et en déduire la case maximale de déplacement. Si la première pièce rencontrée était de la même couleur que celle jouée, il faut reculer d’une case car on ne peut capturer ses propres pièces. Dans le cas contraire, on déclare la case comme maximale et on ne peut aller au delà.
 
 *Structure du Back End*  
-![][image1]
+![algoClass](https://github.com/user-attachments/assets/181456ba-3f72-4aba-8749-f1d397a2f9d6)
+
 
 Beaucoup de ses fonctionnalités ne sont pas disponibles dans le produit final, faute de temps pour les debugger. Surtout, n’ayant que des pions, beaucoup de calculs de légalité de coups sont inutiles en l’état.  
 
 ### Visualisation sur le web
 
 Pour la visualisation sur le web, nous avons choisi d’utiliser la technologie Nextjs, qui permet de facilement mettre en place un site web et d’y connecter un backend.  
-![][image2]  
+
+![chessboard](https://github.com/user-attachments/assets/24eb43bb-a1e9-43d9-a345-82371a707477)
+
 Pour cela, un simple appel à l’API du backend permet de récupérer l’état actuel du plateau. Ensuite, on parcourt toutes les pièces et on ajoute la figure correspondante sur la case du frontend.  
 Pour connaître quelles pièces ont été changés pour chaque joueur, on compare simplement l’état du plateau avec un plateau complet. Les pièces qui ont été mangées sont celles qui ne sont pas présentes… Il suffit de les identifier et de les ajouter dans l’espace dédié.
 
 ## Bilan du projet
 
+todo
+
 ## À améliorer
 
-# Explications de Tom
-
-sur la rspi : fontback tourne
-arduineo : lis de façon periodique si courant ou pas, puis ecris la chaine de bit lu sur uart, qui est connecté à la raspbi  
-puis sur la raspi : lis sur serial 0 (mappi interface virtuel vers le port) et ecris la valeur dans le ficher JSON (ecrase l'ancienne valeur)
-
-pour l'echiquier :
-des fils partent de l'arduino et sont collé à la bande cuivré de l'echiquier, l'autre bande et connecté à la plaque a troue (elle même alimenté par le 5 volt de la rspi)
-
-[image1]: ![algoClass](https://github.com/user-attachments/assets/19d5dd2b-a525-4651-8e20-eb879a6378cb)
-[image2]: ![boardirl](https://github.com/user-attachments/assets/a45853fa-ac29-4e90-9a1d-2e2b1cc665b7)
+todo
