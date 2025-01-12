@@ -52,6 +52,7 @@ Finalement, nous avons opté pour une méthode simple: voir la pièce comme un i
 L’idée est simplement d’envoyer du courant dans un circuit électrique et de faire en sorte qu'une fois la pièce posée, alors le courant traverse l’ensemble du circuit. Si la pièce n’est pas présente, nous avons un circuit ouvert.
 
 Pour réaliser ce plateau, nous avons eu besoin d’une graveuse laser et scotch cuivre pour mettre en place le circuit électrique.
+
 ![pieceschema](https://github.com/user-attachments/assets/85a59e40-1f5b-4f2e-9c99-b0d3e65e2eab)
 
 
