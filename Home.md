@@ -152,8 +152,11 @@ Mémoire limitée : un code propre et optimisé était impératif pour garantir 
 Débogage complexe : le processus a été long et rigoureux, avec des exemples de problèmes rencontrés :
 
 -Pièce non détectée.
+
 -Défauts matériels (ruban cuivré, faux contacts).
+
 -Bugs logiciels (Arduino, Raspberry Pi, backend, frontend).
+
 -Chaque incident a nécessité une analyse minutieuse pour identifier la cause et appliquer des correctifs adaptés.
 
 ### Conclusion
