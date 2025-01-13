@@ -131,15 +131,15 @@ Pour connaître quelles pièces ont été changés pour chaque joueur, on compar
 
 ### Introduction
 
-Le projet a permis de travailler avec une équipe aux profils variés, favorisant une réflexion collaborative et enrichissante autour de l’architecture du système. Les idées proposées, telles que l’utilisation d’une plaque de pression ou d’une matrice de clavier, ont permis de nourrir les échanges et de trouver un compromis optimal entre efficacité, simplicité et coût. La solution retenue, décrite dans le wiki du projet, répond à ces exigences.
+Le projet a permis de travailler avec une équipe aux profils variés, favorisant une réflexion collaborative et enrichissante autour de l’architecture du système. Les idées proposées, telles que l’utilisation d’une plaque de pression ou d’une matrice de clavier, ont permis de nourrir les échanges et de trouver un compromis optimal entre efficacité, simplicité et coût. La solution retenue, décrite précedemment, répond à ces exigences.
 
 ### Initiation au Hardware
 
 L’équipe était composée de membres aux niveaux de compétences variés :
 
-\- **Hugo et Adame :** en phase d'initiation au hardware.
+-**Hugo et Adame :** en phase d'initiation au hardware.
 
-\- **Tom et Julian :** déjà expérimentés.
+-**Tom et Julian :** déjà expérimentés.
 
 Cette hétérogénéité a permis un apprentissage mutuel et une montée en compétences pour les moins expérimentés.
 
@@ -148,13 +148,16 @@ Cette hétérogénéité a permis un apprentissage mutuel et une montée en comp
 Le projet a mis en lumière plusieurs défis techniques nécessitant une étroite collaboration entre les aspects hardware et software :
 
 Mémoire limitée : un code propre et optimisé était impératif pour garantir le bon fonctionnement du système.
-Débogage complexe : le processus a été long et rigoureux, avec des exemples de problèmes rencontrés :
-Pièce non détectée.
-Défauts matériels (ruban cuivré, faux contacts).
-Bugs logiciels (Arduino, Raspberry Pi, backend, frontend).
-Chaque incident a nécessité une analyse minutieuse pour identifier la cause et appliquer des correctifs adaptés.
 
-Conclusion
+Débogage complexe : le processus a été long et rigoureux, avec des exemples de problèmes rencontrés :
+
+-Pièce non détectée.
+-Défauts matériels (ruban cuivré, faux contacts).
+-Bugs logiciels (Arduino, Raspberry Pi, backend, frontend).
+-Chaque incident a nécessité une analyse minutieuse pour identifier la cause et appliquer des correctifs adaptés.
+
+### Conclusion
+
 Le projet a été une expérience extrêmement enrichissante, permettant à l’équipe d’explorer les défis techniques du hardware et du software, tout en développant des compétences en résolution de problèmes et en travail collaboratif. La diversité des profils et les contraintes techniques ont poussé l’équipe à innover et à s'adapter, aboutissant à une solution efficace et bien pensée.
 
 ## À améliorer
