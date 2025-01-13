@@ -138,6 +138,7 @@ Le projet a permis de travailler avec une équipe aux profils variés, favorisan
 L’équipe était composée de membres aux niveaux de compétences variés :
 
 \- **Hugo et Adame :** en phase d'initiation au hardware.
+
 \- **Tom et Julian :** déjà expérimentés.
 
 Cette hétérogénéité a permis un apprentissage mutuel et une montée en compétences pour les moins expérimentés.
