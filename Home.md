@@ -165,4 +165,4 @@ Le projet a été une expérience extrêmement enrichissante, permettant à l’
 
 ## À améliorer
 
-todo
+Pour améliorer le projet, il serait pertinent d’ajouter une fonctionnalité logicielle permettant de visualiser les mouvements possibles lorsqu’un joueur soulève une pièce, afin de rendre l’interaction plus intuitive. L’intégration d’un algorithme d’évaluation des coups, comme l’alpha-bêta ou une approche d’apprentissage profond, pourrait également enrichir l’analyse stratégique en comparant les coups joués à des choix théoriques optimaux. Côté hardware, un plateau à taille réelle améliorerait l’immersion, tandis que l’utilisation de pièces en cuivre permettrait de résoudre les problèmes de faux contacts liés au ruban cuivré. Enfin, un Raspberry Pi plus puissant serait nécessaire pour prendre en charge des algorithmes d’intelligence artificielle plus exigeants.
