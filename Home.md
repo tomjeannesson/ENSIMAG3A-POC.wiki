@@ -13,6 +13,24 @@ L'objectif était de concevoir un échiquier connecté permettant de retranscrir
 
 ## Table des matières
 
+1. **Description**  
+2. **Membres de l'équipe**  
+3. **Problématique liée au projet**  
+4. **Budget**  
+5. **Scénario d’utilisation**  
+   5.1. Imagination du plateau  
+   5.2. Création du plateau  
+6. **Fonctionnement technique**  
+   6.1. Fonctionnement de la carte Arduino  
+   6.2. Fonctionnement de la Raspberry Pi  
+7. **Backend**  
+8. **Visualisation sur le web**  
+9. **Bilan du projet**  
+   9.1. Introduction  
+   9.2. Initiation au Hardware  
+   9.3. Lien entre Hardware et Software  
+10. **À améliorer**
+
 ## Problématique liée au projet
 
 Aujourd’hui, il existe de nombreuses applications web qui permettent aux joueurs de se défier en ligne. Il y a également une multitude de sites qui diffusent et commentent les compétitions d'échecs. Toutefois, ces outils ne permettent pas de relier directement le jeu physique au jeu virtuel. De plus, pour la retransmission de parties, on est obligé de filmer la partie pour la reproduire sur un échiquier 2D. Une automatisation améliore les délais et la fluidité de retransmission.
