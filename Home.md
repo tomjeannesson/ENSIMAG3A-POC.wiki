@@ -113,7 +113,7 @@ Désormais, il faut lire les données envoyées par l’Arduino sur la liaison s
 
 ### Fonctionnement de la Raspberry Pi
 
-La raspberry pi récupère l'état de l'Arduino via une liaison uart, et vient ensuite, si une modification a été effectuée, écrire ce nouvel état dans un fichier.
+La raspberry pi récupère l'état de l'Arduino via une liaison uart, et vient ensuite, si une modification a été effectuée, écrire ce nouvel état dans un fichier. C'est ce fichier json qui sera responsable d'alimenter le backend par la suite.
 
 ![arduinoandraspbi](arduinoandraspbi.svg)
 
